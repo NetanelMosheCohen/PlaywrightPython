@@ -1,0 +1,22 @@
+{
+  "testEnv": "prod",
+  "baseUrl": "https://practicesoftwaretesting.com",
+  "apiUrl": "https://api.practicesoftwaretesting.com",
+  "browser": "CHROMIUM",
+  "browserChannel": "chrome",
+  "headless": false,
+  "slowMo": 0,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "locale": "en-US",
+  "timezone": "Europe/Amsterdam",
+  "defaultTimeout": 30000,
+  "navigationTimeout": 60000,
+  "apiTimeout": 30000,
+  "ignoreHttpsErrors": false,
+  "recordVideo": false,
+  "trace": "retain-on-failure",
+  "logLevel": "INFO"
+}

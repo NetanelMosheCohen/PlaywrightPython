@@ -1,0 +1,61 @@
+{
+  "search_terms": [
+    {
+      "id": "hammer",
+      "query": "hammer",
+      "expect_results": true
+    },
+    {
+      "id": "pliers",
+      "query": "pliers",
+      "expect_results": true
+    },
+    {
+      "id": "no_match",
+      "query": "zzzqqqnotaproduct",
+      "expect_results": false
+    }
+  ],
+  "sort_options": [
+    {
+      "id": "name_asc",
+      "value": "name,asc",
+      "field": "name",
+      "descending": false
+    },
+    {
+      "id": "name_desc",
+      "value": "name,desc",
+      "field": "name",
+      "descending": true
+    },
+    {
+      "id": "price_asc",
+      "value": "price,asc",
+      "field": "price",
+      "descending": false
+    },
+    {
+      "id": "price_desc",
+      "value": "price,desc",
+      "field": "price",
+      "descending": true
+    }
+  ],
+  "price_ranges": [
+    {
+      "id": "cheap",
+      "between": "price,1,20",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "mid",
+      "between": "price,20,60",
+      "min": 20,
+      "max": 60
+    }
+  ],
+  "cart_quantities": [1, 2, 5, 10],
+  "unknown_product_id": "01HZZZZZZZZZZZZZZZZZZZZZZZ"
+}

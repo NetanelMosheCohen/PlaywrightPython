@@ -1,0 +1,96 @@
+name: tests
+
+# Run on every push and pull request to main, plus manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancel an in-progress run when a new commit is pushed to the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Use the same branded Chrome channel as local runs.
+  BROWSER: chromium
+  BROWSER_CHANNEL: chrome
+  HEADLESS: "true"
+  BASE_URL: ${{ vars.BASE_URL }}
+  API_URL: ${{ vars.API_URL }}
+
+jobs:
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate target URLs
+        run: |
+          test -n "$BASE_URL" || { echo "::error::Set the BASE_URL Actions variable."; exit 1; }
+          test -n "$API_URL" || { echo "::error::Set the API_URL Actions variable."; exit 1; }
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - name: Install the framework
+        run: python -m pip install -e .
+
+      - name: Run API tests
+        run: pytest -m api -n auto -p no:cacheprovider
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-api
+          path: Utils/Reports/allure-results
+          if-no-files-found: ignore
+
+  ui:
+    name: UI tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate target URLs
+        run: |
+          test -n "$BASE_URL" || { echo "::error::Set the BASE_URL Actions variable."; exit 1; }
+          test -n "$API_URL" || { echo "::error::Set the API_URL Actions variable."; exit 1; }
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - name: Install the framework
+        run: python -m pip install -e .
+
+      - name: Install Chrome
+        run: python -m playwright install --with-deps chrome
+
+      - name: Run UI tests
+        run: pytest -m ui -n auto --reruns 1 -p no:cacheprovider
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-ui
+          path: Utils/Reports/allure-results
+          if-no-files-found: ignore
+
+      - name: Upload failure artifacts (screenshots, traces)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-artifacts-ui
+          path: |
+            Utils/Reports/screenshots
+            Utils/Reports/traces
+          if-no-files-found: ignore

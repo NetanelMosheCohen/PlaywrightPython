@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegisteredUser",
+  "type": "object",
+  "required": ["id", "first_name", "last_name", "email", "created_at"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "first_name": { "type": "string", "minLength": 1 },
+    "last_name": { "type": "string", "minLength": 1 },
+    "phone": { "type": ["string", "null"] },
+    "dob": { "type": ["string", "null"] },
+    "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+    "created_at": { "type": "string" },
+    "address": {
+      "type": "object",
+      "required": ["street", "city", "state", "country", "postal_code"],
+      "properties": {
+        "street": { "type": "string" },
+        "house_number": { "type": ["string", "null"] },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "country": { "type": "string" },
+        "postal_code": { "type": "string" }
+      }
+    }
+  },
+  "not": { "required": ["password"] }
+}

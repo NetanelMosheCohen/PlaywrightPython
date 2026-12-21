@@ -1,0 +1,90 @@
+{
+  "register_template": {
+    "first_name": "Test",
+    "last_name": "Automation",
+    "address": {
+      "street": "Teststraat 1",
+      "house_number": "12",
+      "city": "Amsterdam",
+      "state": "Noord-Holland",
+      "country": "NL",
+      "postal_code": "1011AB"
+    },
+    "phone": "0612345678",
+    "dob": "1990-01-01",
+    "email": "{{unique_email}}",
+    "password": "Super$ecret123"
+  },
+  "invalid_logins": [
+    {
+      "id": "wrong_password",
+      "email": "customer@practicesoftwaretesting.com",
+      "password": "WrongPassword999",
+      "expected_status": 401,
+      "expected_error": "Unauthorized"
+    },
+    {
+      "id": "unknown_email",
+      "email": "no.such.user.2026@example.com",
+      "password": "Super$ecret123",
+      "expected_status": 401,
+      "expected_error": "Unauthorized"
+    }
+  ],
+  "invalid_registrations": [
+    {
+      "id": "leaked_password",
+      "payload": {
+        "first_name": "Leak",
+        "last_name": "Password",
+        "address": {
+          "street": "Teststraat 1",
+          "city": "Amsterdam",
+          "state": "Noord-Holland",
+          "country": "Netherlands",
+          "postal_code": "1011AB"
+        },
+        "phone": "0612345678",
+        "dob": "1990-01-01",
+        "email": "{{unique_email}}",
+        "password": "Welcome123!"
+      },
+      "expected_status": 422,
+      "expected_fields": ["password"]
+    },
+    {
+      "id": "short_password",
+      "payload": {
+        "first_name": "Short",
+        "last_name": "Password",
+        "address": {
+          "street": "Teststraat 1",
+          "city": "Amsterdam",
+          "state": "Noord-Holland",
+          "country": "Netherlands",
+          "postal_code": "1011AB"
+        },
+        "phone": "0612345678",
+        "dob": "1990-01-01",
+        "email": "{{unique_email}}",
+        "password": "Ab1$"
+      },
+      "expected_status": 422,
+      "expected_fields": ["password"]
+    }
+  ],
+  "ui_invalid_logins": [
+    {
+      "id": "wrong_password",
+      "email": "customer@practicesoftwaretesting.com",
+      "password": "WrongPassword999",
+      "expected_message": "Invalid email or password"
+    },
+    {
+      "id": "unknown_email",
+      "email": "no.such.user.2026@example.com",
+      "password": "Super$ecret123",
+      "expected_message": "Invalid email or password"
+    }
+  ]
+}

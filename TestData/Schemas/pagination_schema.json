@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LaravelPaginationEnvelope",
+  "type": "object",
+  "required": ["current_page", "data", "last_page", "per_page", "total"],
+  "properties": {
+    "current_page": { "type": "integer", "minimum": 1 },
+    "data": { "type": "array" },
+    "from": { "type": ["integer", "null"] },
+    "last_page": { "type": "integer", "minimum": 1 },
+    "per_page": { "type": ["integer", "string"] },
+    "to": { "type": ["integer", "null"] },
+    "total": { "type": "integer", "minimum": 0 }
+  }
+}
