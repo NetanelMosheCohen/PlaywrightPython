@@ -125,28 +125,9 @@ pytest --base-url https://staging.example.com
 Markers: `smoke`, `regression`, `api`, `ui`, `e2e`, `slow`. The suite markers are
 applied automatically from the folder a test lives in.
 
-### Running in Docker
-
-For a reproducible Linux run with browsers and system dependencies preinstalled,
-use the official Playwright image. Its Playwright version must match the Python
-package version installed in the container:
-
-```bash
-docker run --rm -it \
-  -e BROWSER_CHANNEL= \
-  -e HEADLESS=true \
-  -v "${PWD}:/work" -w /work \
-  mcr.microsoft.com/playwright/python:v1.60.0-jammy \
-  bash -c "python -m pip install -e . 'playwright==1.60.0' && python -m pytest -n auto"
-```
-
-The empty `BROWSER_CHANNEL` uses the image's bundled Chromium rather than the
-local Chrome channel. `-n auto` uses the container's available workers. This run
-is headless; use the Playwright **trace** (see Reporting) to debug failures.
-
 GitHub Actions runs separate API and UI jobs, using Chrome. Its target URLs come
-from the repository variables `BASE_URL` and `API_URL`; the Docker command uses
-the local defaults from `Config/config.json`.
+from the repository variables `BASE_URL` and `API_URL`. Local runs use the
+defaults in `Config/config.json`.
 
 ## Reporting
 
