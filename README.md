@@ -207,4 +207,59 @@ Never modify production data.
 
 Never assume undocumented behavior is a bug.
 
-At the end, create html report with the bugs, including screenshots and the information above
+At the end, create html report with the bugs, including screenshots and the information above.
+
+## Planner & Generator Prompt
+
+You are a QA automation engineer. Build UI and API tests in Python
+(pytest + pytest-playwright) for our app.
+
+Context
+- App URL: <APP_URL>
+- API base URL: <API_URL>
+- API spec (OpenAPI/Swagger), if any: <SPEC_URL_OR_PATH or "none">
+- Scope: <features/areas to cover, or "the whole app">
+
+Tools
+- UI: explore with the Playwright MCP browser tools.
+- API: Use swagger/collection if provided, oterwise - the spec and the network requests observed in the browser.
+  Write API tests with Playwright's APIRequestContext.
+
+Before you start
+Read the existing tests, conftest.py, fixtures and page objects, and follow
+their conventions. If Playwright MCP tools are not available, stop and tell me.
+
+Phase 1: Plan
+Explore the app and write specs/test-plan.md:
+- UI scenarios: main user flows, form validation, navigation, error states.
+- API scenarios: status codes, response schema, invalid input, missing or
+  wrong authorization, not found.
+Test each behavior at the lowest layer that covers it: business rules and
+validation through the API, user journeys through the UI.
+For each scenario give a priority, steps, expected results and the target
+test file. Do not invent expected behavior: if neither the spec nor the app
+shows it, list it as an open question.
+Do not send requests that delete or modify existing data during exploration.
+STOP and wait for my approval. Do not write code yet.
+
+Phase 2: Generate (only after approval)
+Work by priority, one scenario at a time:
+1. Verify the behavior (browser or API call).
+2. Write the test under Tests/UI/ or Tests/API/.
+3. UI: use get_by_role / get_by_label / get_by_test_id and expect().
+   No fixed sleeps.
+4. API: assert status code, response body and relevant headers, not just
+   that the request succeeded.
+5. Make tests independent. Create your own test data (preferably via API)
+   and clean it up with fixtures.
+6. Run it with pytest and confirm it passes before moving on.
+
+Fixing failures
+- You may fix locators, waits and test setup.
+- Never weaken or delete an assertion, and never add skip/xfail, without asking.
+- If behavior looks like a bug or contradicts the spec, report it instead of
+  adapting the test.
+- After 3 failed attempts on a test, stop and explain.
+
+Finish with a summary: coverage by area, files created, pytest result,
+open questions and suspected bugs.
