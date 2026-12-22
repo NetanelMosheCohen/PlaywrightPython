@@ -176,8 +176,35 @@ For every suspected bug:
 - Identify supporting evidence.
 - Explain the expected behavior.
 - Explain the actual result (the bug).
-- Suggest a root cause hypothesis.
+- Suggest a root cause hypothesis based on this structure:
+```  
+Finding:
+Duplicate transfer detected.
+
+Investigation:
+
+1. First request returned 201.
+2. Second request returned 201.
+3. Both requests created separate transaction IDs.
+4. Database contains two transactions.
+5. Both transactions use the same idempotency key.
+
+Root Cause Hypothesis:
+The API does not enforce idempotency
+when processing transfer requests.
+
+Evidence:
+Database records + request IDs.
+
+Confidence:
+High.
+
+Status:
+Reproduced, root cause not confirmed.
+```
 
 Never modify production data.
+
 Never assume undocumented behavior is a bug.
-At the end, create html report with the bugs, including screenshots and the information above.
+
+At the end, create html report with the bugs, including screenshots and the information above
